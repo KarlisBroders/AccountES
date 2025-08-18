@@ -20,7 +20,8 @@ public static class BankAccountHandlers
 
         group.MapGet("/", HandleListAccounts)
             .WithSummary("List all accounts")
-            .WithDescription("Retrieves all bank accounts");
+            .WithDescription("Retrieves all bank accounts")
+            .Produces<BankAccount[]>(StatusCodes.Status200OK);
 
         group.MapPost("/{id:guid}/deposit", HandleDeposit)
             .WithSummary("Deposit money")
