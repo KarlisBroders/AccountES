@@ -22,7 +22,8 @@ public static class BankAccountHandlers
 
         group.MapPost("/{id:guid}/deposit", HandleDeposit)
             .WithSummary("Deposit money")
-            .WithDescription("Deposits money into a bank account");
+            .WithDescription("Deposits money into a bank account")
+            .Produces<BankAccount>(StatusCodes.Status200OK);
 
         group.MapPost("/{id:guid}/withdraw", HandleWithdraw)
             .WithSummary("Withdraw money")
