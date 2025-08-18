@@ -15,7 +15,8 @@ public static class BankAccountHandlers
 
         group.MapGet("/{id:guid}", HandleGetAccount)
             .WithSummary("Get account by ID")
-            .WithDescription("Retrieves a bank account by its ID");
+            .WithDescription("Retrieves a bank account by its ID")
+            .Produces<BankAccount>(StatusCodes.Status200OK);
 
         group.MapGet("/", HandleListAccounts)
             .WithSummary("List all accounts")
