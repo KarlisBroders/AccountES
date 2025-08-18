@@ -10,7 +10,8 @@ public static class BankAccountHandlers
     {
         group.MapPost("/", HandleCreateAccount)
             .WithSummary("Create a new bank account")
-            .WithDescription("Creates a new bank account with an optional initial deposit");
+            .WithDescription("Creates a new bank account with an optional initial deposit")
+            .Produces<BankAccount>(StatusCodes.Status200OK);
 
         group.MapGet("/{id:guid}", HandleGetAccount)
             .WithSummary("Get account by ID")
