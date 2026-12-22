@@ -20,6 +20,7 @@ builder.Services.AddOpenApi(options =>
     });
 });
 
+
 var app = builder.Build();
 
 app.MapOpenApi();
